@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241c">
+  <meta name="description" content="Explore Sri Lanka through its ancient landscapes, misty highlands and southern shores with ODL Travels.">
+  <title>ODL Travels — Sri Lanka</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="content.js?v=1" defer></script>
+  <script src="script.js?v=4" defer></script>
+</head>
+<body>
+<main>
+  <section class="cinema" id="intro" aria-label="Cinematic journey through Sri Lanka">
+    <div class="stage">
+      <div class="scenery" aria-hidden="true">
+        <img class="scene coast" src="photos/coast.jpg" alt="">
+        <img class="scene hills" src="photos/hills.jpg" alt="">
+        <div class="cover-half cover-left"><img class="scene cover" src="photos/hero.jpg" alt=""></div>
+        <div class="cover-half cover-right"><img class="scene cover" src="photos/hero.jpg" alt=""></div>
+        <div class="scene-shade"></div>
+      </div>
+      <header class="header">
+        <a class="brand" href="#intro" aria-label="ODL Travels, introduction">
+          <img class="brand-emblem" src="photos/lotus.png" alt="">
+          <span>ODL Travels<small>SRI LANKA</small></span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="#intro">Introduction</a>
+          <a href="#highlands">Highlands</a>
+          <a href="#coast">Coast</a>
+          <a href="#all-places">Destinations</a>
+          <a href="#tours">Tour packages</a>
+        </nav>
+        <button class="plan-button" data-plan>Plan a trip <span aria-hidden="true">↗</span></button>
+      </header>
+      <div class="intro-title scene-copy" id="introCopy">
+        <div class="eyebrow"><span></span> The island collection <span></span></div>
+        <h1>SRI LANKA</h1>
+      </div>
+      <div class="intro-description scene-copy" id="introDescription">
+        <p>An island of ancient wonders, emerald hills<br class="desktop-break"> and shores that stay with you.</p>
+        <div class="tags"><span>Heritage</span><span>Highlands</span><span>Coast</span></div>
+      </div>
+      <section class="story scene-copy" id="highlands" aria-label="Highland story" inert>
+        <div class="eyebrow"><span></span> 02 / The highlands <span></span></div>
+        <h2>Where the hills meet the clouds.</h2>
+        <p>Follow the railway through tea country, winding past mist-covered valleys and the quiet streets of Ella.</p>
+      </section>
+      <section class="story scene-copy" id="coast" aria-label="Southern coast story" inert>
+        <div class="eyebrow"><span></span> 03 / The southern coast <span></span></div>
+        <h2>Life by the Indian Ocean.</h2>
+        <p>Discover the curved bays of Mirissa and the historic coastal lanes of Galle, where the island meets the sea.</p>
+      </section>
+      <section class="collection scene-copy" id="destinations" aria-label="Destination collection" inert>
+        <div class="collection-heading">
+          <div><div class="eyebrow"><span></span> 04 / The collection</div><h2>Places to discover.</h2></div>
+          <div class="rail-controls">
+            <button id="previous" aria-label="Previous destination">←</button>
+            <button id="next" aria-label="Next destination">→</button>
+          </div>
+        </div>
+        <div class="destination-rail" id="destinationRail" tabindex="0" aria-label="Scroll destinations"></div>
+        <a class="collection-link" href="#all-places">Explore all destinations ↓</a>
+      </section>
+      <div class="stage-footer">
+        <div class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationName">Sigiriya, Sri Lanka</span></div>
+        <div class="scroll-cue" id="scrollCue"><span class="mouse"></span> Scroll to explore</div>
+        <div class="progress"><span id="chapter">01</span><div class="progress-line"><i id="progressFill"></i></div><span>04</span></div>
+      </div>
+    </div>
+  </section>
+  <nav class="catalogue-nav" aria-label="Travel guides">
+    <a href="#intro">↑ Island story</a><a href="#all-places">Destinations</a><a href="#tours">Tour packages</a>
+    <button data-plan>Plan a trip ↗</button>
+  </nav>
+  <section class="catalogue" id="all-places" aria-labelledby="placesTitle">
+    <div class="catalogue-inner">
+      <div class="catalogue-heading">
+        <div><div class="label">The destination guide</div><h2 id="placesTitle">Places to begin.</h2></div>
+        <p>Ancient stone, cool green hills, open wilderness, and a long coast. Choose the places that call to you.</p>
+      </div>
+      <div class="filter-bar" id="placeFilters" aria-label="Filter destinations"></div>
+      <div class="catalogue-grid" id="placeGrid"></div>
+    </div>
+  </section>
+  <section class="catalogue tours" id="tours" aria-labelledby="toursTitle">
+    <div class="catalogue-inner">
+      <div class="catalogue-heading">
+        <div><div class="label">Thoughtful routes</div><h2 id="toursTitle">Tour packages.</h2></div>
+        <p>Choose a sample journey and shape the stops around your own pace.</p>
+      </div>
+      <div class="filter-bar" id="tourFilters" aria-label="Filter tour packages"></div>
+      <div class="catalogue-grid" id="tourGrid"></div>
+      <p class="sample-note">Routes and day counts are illustrative. Confirm timing and availability before booking.</p>
+    </div>
+  </section>
+  <section class="guide-notes" aria-labelledby="notesTitle">
+    <div class="catalogue-inner notes-inner">
+      <div><div class="label">Good to know</div><h2 id="notesTitle">Before you travel.</h2><p>ODL Travels believes in thoughtful pacing, curious stops, and time to experience the island.</p></div>
+      <div class="faq-list">
+        <details><summary>Can I change one of the sample packages?</summary><p>Yes. Open a package and customize its stops and trip length in the planner.</p></details>
+        <details><summary>How much time should I allow?</summary><p>A week works well for a focused route. Ten days or more leaves room for highlands, heritage, and coastal time at an easier pace.</p></details>
+        <details><summary>Can the trip work for families or a small group?</summary><p>Routes can be adjusted for different ages, interests, and energy levels. Add your preferences to your trip brief.</p></details>
+        <details><summary>How do I share my plans?</summary><p>Create and download a trip brief from the planner, then share it with your travel organizer.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="journey-end" id="journey">
+    <div class="end-inner">
+      <div class="eyebrow"><span></span> ODL Travels</div>
+      <h2>Your island journey<br><em>starts here.</em></h2>
+      <p>Bring the places you love together in a personal Sri Lanka trip brief.</p>
+      <button class="end-button" data-plan>Build your trip <span aria-hidden="true">↗</span></button>
+      <a class="contact-link" href="https://wa.me/94762790528" target="_blank" rel="noopener noreferrer">Contact ODL on WhatsApp ↗</a>
+    </div>
+    <div class="end-photo"><img src="photos/galle.jpg" alt="Aerial view of Galle Fort by the coast" loading="lazy"><span>Galle Fort · Southern Coast</span></div>
+  </section>
+</main>
+<footer>
+  <span>© ODL Travels · Sri Lanka</span>
+  <details><summary>Photography credits</summary><ul id="credits"></ul></details>
+  <a href="#intro">Back to top ↑</a>
+</footer>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <button class="close" data-close aria-label="Close destination details">×</button>
+  <img id="detailImage" alt="">
+  <div class="dialog-content">
+    <div class="label" id="detailRegion"></div>
+    <h2 id="detailTitle"></h2>
+    <p id="detailDescription"></p>
+    <button class="end-button" id="addPlace">Add to my trip</button>
+    <button class="text-button" data-plan>Open trip planner →</button>
+  </div>
+</dialog>
+<dialog id="planner" aria-labelledby="plannerTitle">
+  <button class="close" data-close aria-label="Close trip planner">×</button>
+  <div class="dialog-content">
+    <div class="label">ODL Travels · Trip planner</div>
+    <h2 id="plannerTitle">Your island trip.</h2>
+    <p>Choose your stops and save a brief for your journey.</p>
+    <form id="tripForm">
+      <div class="fields">
+        <label>Start date <input type="date" id="date"></label>
+        <label>Travelers <input type="number" id="travelers" min="1" max="99" value="2" required></label>
+        <label>Days <input type="number" id="days" min="1" max="365" value="7" required></label>
+      </div>
+      <fieldset><legend>Destinations</legend><div class="check-list" id="checks"></div></fieldset>
+      <p id="startingRoute" class="starting-route" hidden></p>
+      <div class="fields extra-fields">
+        <label>Accommodation
+          <select id="stay"><option>Flexible</option><option>Guesthouses</option><option>Boutique stays</option><option>Resorts</option></select>
+        </label>
+      </div>
+      <label>Trip notes <textarea id="tripNotes" rows="3" placeholder="Pace, interests or special requests"></textarea></label>
+      <button class="end-button" type="submit">Create trip brief →</button>
+    </form>
+    <div id="briefArea" hidden>
+      <pre id="brief"></pre>
+      <button class="end-button" id="download">Download brief ↓</button>
+      <a class="contact-link" id="shareWhatsApp" target="_blank" rel="noopener noreferrer">Open brief in WhatsApp ↗</a>
+      <p class="share-note">Review your message in WhatsApp before sending it to ODL Travels.</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="tourDetail" aria-labelledby="tourTitle">
+  <button class="close" data-close aria-label="Close tour details">×</button>
+  <img id="tourImage" alt="">
+  <div class="dialog-content">
+    <div class="label" id="tourMeta"></div><h2 id="tourTitle"></h2>
+    <p id="tourDescription"></p><p class="tour-route" id="tourRoute"></p>
+    <button class="end-button" id="customizeTour">Customize this route →</button>
+  </div>
+</dialog>
+</body>
+</html>
