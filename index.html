@@ -7,19 +7,24 @@
   <meta name="description" content="Explore Sri Lanka through its ancient landscapes, misty highlands and southern shores with ODL Travels.">
   <title>ODL Travels — Sri Lanka</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="content.js?v=1" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+  <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="icon-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+</svg>
 <main>
   <section class="cinema" id="intro" aria-label="Cinematic journey through Sri Lanka">
     <div class="stage">
       <div class="scenery" aria-hidden="true">
         <img class="scene coast" src="photos/coast.jpg" alt="">
         <img class="scene hills" src="photos/hills.jpg" alt="">
-        <div class="cover-half cover-left"><img class="scene cover" src="photos/hero.jpg" alt=""></div>
-        <div class="cover-half cover-right"><img class="scene cover" src="photos/hero.jpg" alt=""></div>
+        <img class="scene cover" src="photos/hero.jpg" alt="">
         <div class="scene-shade"></div>
       </div>
       <header class="header">
@@ -35,7 +40,7 @@
           <a href="#all-places">Destinations</a>
           <a href="#tours">Tour packages</a>
         </nav>
-        <button class="plan-button" data-plan>Plan a trip <span aria-hidden="true">↗</span></button>
+        <button class="plan-button" data-plan>Plan a trip <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
       </header>
       <div class="intro-title scene-copy" id="introCopy">
         <div class="eyebrow"><span></span> The island collection <span></span></div>
@@ -55,17 +60,6 @@
         <h2>Life by the Indian Ocean.</h2>
         <p>Discover the curved bays of Mirissa and the historic coastal lanes of Galle, where the island meets the sea.</p>
       </section>
-      <section class="collection scene-copy" id="destinations" aria-label="Destination collection" inert>
-        <div class="collection-heading">
-          <div><div class="eyebrow"><span></span> 04 / The collection</div><h2>Places to discover.</h2></div>
-          <div class="rail-controls">
-            <button id="previous" aria-label="Previous destination">←</button>
-            <button id="next" aria-label="Next destination">→</button>
-          </div>
-        </div>
-        <div class="destination-rail" id="destinationRail" tabindex="0" aria-label="Scroll destinations"></div>
-        <a class="collection-link" href="#all-places">Explore all destinations ↓</a>
-      </section>
       <div class="stage-footer">
         <div class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationName">Sigiriya, Sri Lanka</span></div>
         <div class="scroll-cue" id="scrollCue"><span class="mouse"></span> Scroll to explore</div>
@@ -73,10 +67,6 @@
       </div>
     </div>
   </section>
-  <nav class="catalogue-nav" aria-label="Travel guides">
-    <a href="#intro">↑ Island story</a><a href="#all-places">Destinations</a><a href="#tours">Tour packages</a>
-    <button data-plan>Plan a trip ↗</button>
-  </nav>
   <section class="catalogue" id="all-places" aria-labelledby="placesTitle">
     <div class="catalogue-inner">
       <div class="catalogue-heading">
@@ -114,8 +104,8 @@
       <div class="eyebrow"><span></span> ODL Travels</div>
       <h2>Your island journey<br><em>starts here.</em></h2>
       <p>Bring the places you love together in a personal Sri Lanka trip brief.</p>
-      <button class="end-button" data-plan>Build your trip <span aria-hidden="true">↗</span></button>
-      <a class="contact-link" href="https://wa.me/94762790528" target="_blank" rel="noopener noreferrer">Contact ODL on WhatsApp ↗</a>
+      <button class="end-button" data-plan>Build your trip <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
+      <a class="contact-link" href="https://wa.me/94762790528" target="_blank" rel="noopener noreferrer">Contact ODL on WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
     </div>
     <div class="end-photo"><img src="photos/galle.jpg" alt="Aerial view of Galle Fort by the coast" loading="lazy"><span>Galle Fort · Southern Coast</span></div>
   </section>
@@ -123,7 +113,7 @@
 <footer>
   <span>© ODL Travels · Sri Lanka</span>
   <details><summary>Photography credits</summary><ul id="credits"></ul></details>
-  <a href="#intro">Back to top ↑</a>
+  <a href="#intro">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
 </footer>
 <dialog id="detail" aria-labelledby="detailTitle">
   <button class="close" data-close aria-label="Close destination details">×</button>
@@ -133,7 +123,7 @@
     <h2 id="detailTitle"></h2>
     <p id="detailDescription"></p>
     <button class="end-button" id="addPlace">Add to my trip</button>
-    <button class="text-button" data-plan>Open trip planner →</button>
+    <button class="text-button" data-plan>Open trip planner <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
   </div>
 </dialog>
 <dialog id="planner" aria-labelledby="plannerTitle">
@@ -156,12 +146,12 @@
         </label>
       </div>
       <label>Trip notes <textarea id="tripNotes" rows="3" placeholder="Pace, interests or special requests"></textarea></label>
-      <button class="end-button" type="submit">Create trip brief →</button>
+      <button class="end-button" type="submit">Create trip brief <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
     </form>
     <div id="briefArea" hidden>
       <pre id="brief"></pre>
-      <button class="end-button" id="download">Download brief ↓</button>
-      <a class="contact-link" id="shareWhatsApp" target="_blank" rel="noopener noreferrer">Open brief in WhatsApp ↗</a>
+      <button class="end-button" id="download">Download brief <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></button>
+      <a class="contact-link" id="shareWhatsApp" target="_blank" rel="noopener noreferrer">Open brief in WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
       <p class="share-note">Review your message in WhatsApp before sending it to ODL Travels.</p>
     </div>
   </div>
@@ -172,7 +162,7 @@
   <div class="dialog-content">
     <div class="label" id="tourMeta"></div><h2 id="tourTitle"></h2>
     <p id="tourDescription"></p><p class="tour-route" id="tourRoute"></p>
-    <button class="end-button" id="customizeTour">Customize this route →</button>
+    <button class="end-button" id="customizeTour">Customize this route <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
   </div>
 </dialog>
 </body>

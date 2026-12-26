@@ -7,7 +7,6 @@
   const places = window.ODLContent.destinations;
   const tours = window.ODLContent.tours;
   const credits = {"hero":{"title":"Evening SIgiriya.jpg","author":"RibbitTT2904","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Evening_SIgiriya.jpg"},"hills":{"title":"Ella Gap (Valley), dramatic clouds in mountains of Sri Lanka.jpg","author":"Vyacheslav Argenberg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Ella_Gap_%28Valley%29%2C_dramatic_clouds_in_mountains_of_Sri_Lanka.jpg"},"coast":{"title":"Aerial view of Mirissa beach, Srilanka.jpg","author":"Abishek Palraj","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Aerial_view_of_Mirissa_beach%2C_Srilanka.jpg"},"train":{"title":"Beautiul Sri Lanka.jpg","author":"Ravindu Thaksara","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Beautiul_Sri_Lanka.jpg"},"galle":{"title":"Galle Fort Lighthouse.jpg","author":"Rovin Shanila","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse.jpg"},"kandy":{"title":"SL Kandy asv2020-01 img34 Sacred Tooth Temple.jpg","author":"A.Savin","license":"FAL","licenseUrl":"http://artlibre.org/licence/lal/en","source":"https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg"},"yala":{"title":"Leopard in Yala National Park.jpg","author":"Mahoora Tented Safari Camps","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Leopard_in_Yala_National_Park.jpg"}};
-  const rail = $("destinationRail");
   let activePlace = null, selected = new Set(), brief = "", startingTour = null, activeTour = null;
   try {
     const saved = JSON.parse(localStorage.getItem("odl-island-trip") || "{}");
@@ -27,34 +26,6 @@
       }));
     } catch (_) {}
   }
-  places.forEach(place => {
-    const card = document.createElement("button");
-    card.className = "destination-card";
-    card.setAttribute("aria-label", "Explore " + place.name);
-    const image = document.createElement("img");
-    image.src = "photos/" + place.id + ".jpg";
-    image.alt = "";
-    image.loading = "lazy";
-    const body = document.createElement("div");
-    body.className = "card-body";
-    const label = document.createElement("div");
-    label.className = "label";
-    label.textContent = place.type + " · " + place.region;
-    const title = document.createElement("div");
-    title.className = "card-title";
-    const name = document.createElement("strong");
-    name.textContent = place.name;
-    const arrow = document.createElement("i");
-    arrow.textContent = "↗";
-    arrow.setAttribute("aria-hidden", "true");
-    title.append(name, arrow);
-    const description = document.createElement("p");
-    description.textContent = place.short;
-    body.append(label, title, description);
-    card.append(image, body);
-    card.onclick = () => openDetail(place);
-    rail.append(card);
-  });
   function catalogueCard(item, isTour) {
     const card = document.createElement("button");
     card.className = "guide-card";
@@ -74,7 +45,14 @@
     description.textContent = isTour ? item.description : item.short;
     const action = document.createElement("span");
     action.className = "guide-action";
-    action.textContent = isTour ? "View route ↗" : "Explore destination ↗";
+    action.append(document.createTextNode(isTour ? "View route " : "Explore destination "));
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "icon");
+    icon.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#icon-up-right");
+    icon.append(use);
+    action.append(icon);
     body.append(meta, title, description);
     if (isTour) {
       const route = document.createElement("p");
@@ -199,13 +177,6 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  function moveRail(direction) {
-    const card = rail.firstElementChild;
-    const gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
-    rail.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reduced.matches ? "instant" : "smooth" });
-  }
-  $("previous").onclick = () => moveRail(-1);
-  $("next").onclick = () => moveRail(1);
   Object.values({ ...credits, tea: {
     title: "Nuwara Eliya Tea.jpg", author: "Curved.kiwix", license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -254,18 +225,19 @@
     const introExit = smooth(.025, .19, p);
     const split = smooth(.13, .40, p);
     const coast = smooth(.46, .63, p);
-    const gallery = smooth(.79, .98, p);
     const hillText = smooth(.30, .39, p) * (1 - smooth(.47, .55, p));
     const coastText = smooth(.56, .65, p) * (1 - smooth(.75, .83, p));
-    write("hero-opacity", 1 - smooth(.37, .41, p));
+    write("hero-opacity", 1 - smooth(.13, .37, p));
     write("hill-opacity", 1 - coast);
     write("coast-opacity", coast);
-    write("split", split * 1.25);
-    write("split-rise", (-split * 90 - p * 20 + mouseY * 5) + "px");
-    write("cover-scale", 1.04 + p * .17);
+    write("cover-scale", 1 + p * .035);
     write("hill-scale", 1.1 - split * .085 + coast * .04);
     write("coast-scale", 1.1 - coast * .08);
-    write("gallery-dark", gallery * .68);
+    const pageFade = smooth(.91, 1, p);
+    write("page-fade", pageFade);
+    document.querySelector(".header").style.opacity = 1 - pageFade;
+    document.querySelector(".header").inert = pageFade > .95;
+    document.querySelector(".stage-footer").style.opacity = 1 - pageFade;
     write("mx", mouseX * 10 + "px");
     write("my", mouseY * 6 + "px");
     $("introCopy").style.opacity = 1 - introExit;
@@ -274,15 +246,11 @@
     $("introDescription").style.transform = "translate(-50%, " + (introExit * 65) + "px)";
     copy($("highlands"), hillText, (1 - hillText) * 36, true);
     copy($("coast"), coastText, (1 - coastText) * 36, true);
-    const collection = $("destinations");
-    collection.style.opacity = gallery;
-    collection.style.transform = "translateX(" + ((1 - gallery) * 85) + "vw)";
-    collection.inert = gallery < .94;
     $("scrollCue").style.opacity = 1 - introExit;
     $("progressFill").style.width = ((p * .75 + .25) * 100) + "%";
     let chapter = p < .30 ? 1 : p < .56 ? 2 : p < .82 ? 3 : 4;
     $("chapter").textContent = String(chapter).padStart(2, "0");
-    $("locationName").textContent = ["Sigiriya, Sri Lanka", "Ella, Hill Country", "Mirissa, Southern Coast", "Sri Lanka · Destinations"][chapter - 1];
+    $("locationName").textContent = ["Sigiriya, Sri Lanka", "Ella, Hill Country", "Mirissa, Southern Coast", "Mirissa, Southern Coast"][chapter - 1];
     if (Math.abs(current - target) > .08 || Math.abs(mouseX - targetX) > .001 || Math.abs(mouseY - targetY) > .001) request();
   }
   function request() { if (!pending) { pending = true; requestAnimationFrame(tick); } }
@@ -290,12 +258,13 @@
   window.addEventListener("resize", request);
   window.addEventListener("pointermove", event => {
     if (reduced.matches || event.pointerType === "touch") return;
+    if (matchMedia("(max-width: 850px)").matches) return;
     targetX = event.clientX / innerWidth - .5;
     targetY = event.clientY / innerHeight - .5;
     request();
   }, { passive: true });
   reduced.addEventListener("change", request);
-  const offsets = { "#intro": 0, "#highlands": 1430, "#coast": 2260, "#destinations": 3370 };
+  const offsets = { "#intro": 0, "#highlands": 1430, "#coast": 2260 };
   function navigate(hash, record = true) {
     if (!(hash in offsets)) return;
     const top = window.scrollY + cinema.getBoundingClientRect().top + offsets[hash];
