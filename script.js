@@ -11,18 +11,12 @@
   try {
     const saved = JSON.parse(localStorage.getItem("odl-island-trip") || "{}");
     selected = new Set((saved.places || []).filter(id => places.some(p => p.id === id)));
-    if (saved.date) $("date").value = saved.date;
-    if (saved.days) $("days").value = saved.days;
-    if (saved.travelers) $("travelers").value = saved.travelers;
-    if (saved.stay) $("stay").value = saved.stay;
-    if (saved.notes) $("tripNotes").value = saved.notes;
     startingTour = tours.find(tour => tour.id === saved.tour) || null;
   } catch (_) {}
   function save() {
     try {
       localStorage.setItem("odl-island-trip", JSON.stringify({
-        places: [...selected], date: $("date").value, days: $("days").value, travelers: $("travelers").value,
-        stay: $("stay").value, notes: $("tripNotes").value, tour: startingTour && startingTour.id
+        places: [...selected], tour: startingTour && startingTour.id
       }));
     } catch (_) {}
   }
@@ -102,7 +96,6 @@
     if (!activeTour) return;
     startingTour = activeTour;
     selected = new Set(activeTour.stops);
-    $("days").value = activeTour.days;
     $("tourDetail").close();
     save();
     openPlanner();
@@ -136,14 +129,18 @@
       check.onchange = () => {
         check.checked ? selected.add(place.id) : selected.delete(place.id);
         save();
+        updateSelectedCount();
         $("briefArea").hidden = true;
       };
       label.append(check, document.createTextNode(place.name));
       $("checks").append(label);
     });
     $("briefArea").hidden = true;
+    $("tripForm").hidden = false;
+    updateSelectedCount();
+    $("destinationChoices").open = selected.size > 0;
     $("startingRoute").hidden = !startingTour;
-    $("startingRoute").textContent = startingTour ? "Starting route · " + startingTour.name : "";
+    $("startingRoute").textContent = startingTour ? "Starting route · " + startingTour.name + " · " + startingTour.days + " days" : "";
     $("planner").showModal();
     closeMenu();
   }
@@ -154,20 +151,74 @@
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   }));
-  $("tripForm").addEventListener("input", () => { save(); $("briefArea").hidden = true; });
+  function updateSelectedCount() {
+    $("selectedCount").textContent = selected.size ? "(" + selected.size + " selected)" : "(optional)";
+  }
+  const localDate = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+  function dayAfter(value) {
+    const date = new Date(value + "T12:00:00");
+    date.setDate(date.getDate() + 1);
+    return localDate(date);
+  }
+  $("arrival").min = localDate(new Date());
+  function validateQuote() {
+    $("departure").min = $("arrival").value ? dayAfter($("arrival").value) : $("arrival").min;
+    $("departure").setCustomValidity($("departure").value && $("departure").value < $("departure").min ? "Choose a departure after arrival." : "");
+    $("children").setCustomValidity(Number($("children").value) > Number($("travelers").value) ? "Children cannot exceed the total number of guests." : "");
+  }
+  validateQuote();
+  $("tripForm").addEventListener("input", validateQuote);
+  const quoteFields = ["arrival", "departure", "travelers", "children", "rooms", "arrangement", "roomNotes", "fullName", "email", "phone", "country", "tripNotes"];
+  function readQuote() {
+    const data = Object.fromEntries(quoteFields.map(id => [id, $(id).value.trim()]));
+    data.stay = document.querySelector('[name="stay"]:checked').value;
+    data.interests = [...document.querySelectorAll('[name="interests"]:checked')].map(input => input.value);
+    data.places = [...selected];
+    data.tour = startingTour ? startingTour.id : null;
+    return data;
+  }
+  // Keep submitted contact details only for this browser tab's session.
+  try {
+    const previous = JSON.parse(sessionStorage.getItem("odl-quote-request") || "null");
+    if (previous) {
+      quoteFields.forEach(id => { if (previous[id] != null) $(id).value = previous[id]; });
+      document.querySelectorAll('[name="stay"]').forEach(input => { input.checked = input.value === previous.stay; });
+      document.querySelectorAll('[name="interests"]').forEach(input => { input.checked = (previous.interests || []).includes(input.value); });
+      validateQuote();
+    }
+  } catch (_) {}
   $("tripForm").onsubmit = event => {
     event.preventDefault();
+    validateQuote();
+    if (!$("tripForm").reportValidity()) return;
     save();
-    const stops = places.filter(p => selected.has(p.id));
-    brief = "ODL TRAVELS — SRI LANKA\n\n" + (startingTour ? "Starting route: " + startingTour.name + "\nSuggested route: " + startingTour.route + "\n" : "") +
-      "Start: " + ($("date").value || "Flexible") +
-      "\nTravelers: " + $("travelers").value + "\nLength: " + $("days").value + " days\nAccommodation: " + $("stay").value + "\n\nDestinations:\n" +
-      (stops.length ? stops.map((p, i) => (i + 1) + ". " + p.name + " — " + p.region).join("\n") : "Open to suggestions") +
-      "\nNotes: " + ($("tripNotes").value.trim() || "None") + "\n\nConfirm travel times and availability before booking.";
+    const q = readQuote();
+    try { sessionStorage.setItem("odl-quote-request", JSON.stringify(q)); } catch (_) {}
+    const stops = places.filter(p => selected.has(p.id)).map(p => p.name);
+    brief = [
+      "ODL Travels — Free quote request", "",
+      "Arrival: " + q.arrival, "Departure: " + q.departure,
+      "Guests: " + q.travelers, "Children: " + (q.children || "0"),
+      "Rooms: " + (q.rooms || "Flexible"), "Room arrangement: " + q.arrangement,
+      "Room notes: " + (q.roomNotes || "None"), "Accommodation: " + q.stay,
+      "Interests: " + (q.interests.join(", ") || "Flexible"),
+      "Destinations: " + (stops.join(", ") || "Open to suggestions"),
+      ...(startingTour ? ["Starting route: " + startingTour.name] : []), "",
+      "Name: " + q.fullName, "Email: " + q.email, "Phone / WhatsApp: " + (q.phone || "Not provided"),
+      "Country of residence: " + (q.country || "Not provided"), "Additional notes: " + (q.tripNotes || "None")
+    ].join("\n");
     $("brief").textContent = brief;
     $("shareWhatsApp").href = "https://wa.me/94762790528?text=" + encodeURIComponent(brief);
     $("briefArea").hidden = false;
-    $("briefArea").scrollIntoView({ block: "nearest" });
+    $("tripForm").hidden = true;
+    $("planner").scrollTop = 0;
+    $("briefArea").querySelector("h3").focus();
+  };
+  $("editRequest").onclick = () => {
+    $("briefArea").hidden = true;
+    $("tripForm").hidden = false;
+    $("planner").scrollTop = 0;
+    $("arrival").focus();
   };
   $("download").onclick = () => {
     const url = URL.createObjectURL(new Blob([brief], { type: "text/plain;charset=utf-8" }));
@@ -278,6 +329,13 @@
     if (hash in offsets) { event.preventDefault(); navigate(hash); }
   }));
   window.addEventListener("popstate", () => { if (location.hash in offsets) navigate(location.hash, false); });
+  const backToTop = $("backToTop");
+  function updateQuickActions() {
+    backToTop.hidden = window.scrollY < 240;
+  }
+  backToTop.addEventListener("click", () => navigate("#intro"));
+  window.addEventListener("scroll", updateQuickActions, { passive: true });
+  updateQuickActions();
   request();
   if (location.hash in offsets) window.addEventListener("load", () => navigate(location.hash, false), { once: true });
 })();

@@ -300,3 +300,91 @@ input[type="date"] { display: block; min-width: 0; min-height: 42px; }
 @media (max-width: 370px) {
   .header .brand-emblem { width: 28px; height: 28px; }
 }
+
+/* Quote form */
+#planner { width: min(720px, calc(100% - 28px)); max-height: 90vh; max-height: 90dvh; }
+#planner .dialog-content { padding: clamp(22px, 4vw, 40px); }
+#planner .dialog-content > .label { padding-right: 36px; }
+#plannerTitle { margin-top: 8px; }
+.quote-section { border-top: 1px solid #c9d0c2; padding: 20px 0; }
+.quote-section:first-child { margin-top: 20px; }
+.quote-section h3, #briefArea h3 {
+  font: 700 13px/1.4 var(--sans); text-transform: uppercase; letter-spacing: 1.5px; color: var(--ink);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.quote-section h3 span {
+  display: inline-grid; place-items: center; width: 29px; height: 29px; flex: none;
+  border-radius: 50%; background: #e0e6d9; color: #405540; letter-spacing: 0; font-size: 11px;
+}
+.quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.quote-fields label, .full-field { display: block; min-width: 0; font-size: 14px; }
+.quote-fields label span { color: #8b4933; }
+.quote-fields input, .quote-fields select, .full-field textarea {
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 6px;
+  border: 1px solid #aab6a7; border-radius: 8px; padding: 10px 12px;
+  background: #fffdf7; color: var(--ink); font: 400 16px/1.4 var(--sans);
+}
+.full-field { margin-top: 14px; }
+.full-field textarea { resize: vertical; }
+#planner .field-hint { margin: 8px 0 0; color: #536357; font-size: 13px; line-height: 1.5; }
+.stay-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.stay-options label, .interest-options label {
+  display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer;
+  border: 1px solid #b9c4b5; border-radius: 9px; background: #faf6ec; padding: 11px;
+  font-size: 14px; font-weight: 500;
+}
+.stay-options label:has(input:checked), .interest-options label:has(input:checked) {
+  border-color: #40634b; background: #e0e9da; box-shadow: inset 0 0 0 1px #40634b;
+}
+.stay-options input, .interest-options input {
+  width: 18px; height: 18px; min-width: 18px; padding: 0; margin: 0; flex: none; accent-color: var(--forest);
+}
+.stay-options strong, .stay-options small { display: block; }
+.stay-options small { color: #536357; font-size: 12px; margin-top: 2px; }
+.interest-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.interest-options label { border-radius: 30px; padding: 8px 12px; }
+.quote-destinations { margin-top: 16px; border-top: 1px solid #c9d0c2; padding-top: 12px; }
+.quote-destinations summary { cursor: pointer; font-size: 14px; font-weight: 700; }
+.quote-destinations summary span { font-weight: 400; color: #536357; }
+.quote-destinations .check-list { margin-top: 10px; }
+.quote-destinations input { flex: none; width: 18px; height: 18px; margin: 0; padding: 0; }
+.quote-submit { margin-top: 4px; width: 100%; min-height: 48px; }
+#briefArea h3 { margin-top: 22px; }
+#briefArea .end-button { text-decoration: none; }
+#brief { overflow-wrap: anywhere; }
+.quote-short { display: none; }
+@media (max-width: 600px) {
+  .quote-long, .plan-button .icon { display: none; }
+  .quote-short { display: inline; }
+  .quote-fields { gap: 12px; }
+}
+@media (max-width: 440px) {
+  .quote-fields { grid-template-columns: minmax(0, 1fr); }
+  #planner .dialog-content { padding: 20px; }
+  .quote-section { padding: 16px 0; }
+  .stay-options label { padding: 9px 7px; gap: 6px; font-size: 13px; }
+}
+.quote-submit { text-transform: uppercase; letter-spacing: .8px; }
+
+.floating-actions {
+  position: fixed; z-index: 12; right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom)); display: flex; flex-direction: column;
+  align-items: center; gap: 12px;
+}
+.floating-button {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  border: 1px solid #ffffffb8; box-shadow: 0 4px 16px #10271e30;
+  transition: transform .2s, box-shadow .2s;
+}
+.floating-button:hover { transform: translateY(-2px); box-shadow: 0 7px 20px #10271e40; }
+.floating-button .icon { width: 24px; height: 24px; }
+.back-to-top { background: #f5eddd; color: var(--ink); }
+.whatsapp-button { background: #20c967; color: #fff; border-color: #20c967; }
+.whatsapp-button .icon { stroke-width: 1.8; }
+@media (max-width: 600px) {
+  .floating-actions { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); gap: 9px; }
+  .floating-button { width: 48px; height: 48px; }
+  .floating-button .icon { width: 22px; height: 22px; }
+}
+.whatsapp-button { background: #25D366; border-color: #25D366; }
+.whatsapp-button img { display: block; width: 28px; height: 28px; filter: brightness(0) invert(1); }

@@ -7,9 +7,9 @@
   <meta name="description" content="Explore Sri Lanka through its ancient landscapes, misty highlands and southern shores with ODL Travels.">
   <title>ODL Travels — Sri Lanka</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="content.js?v=1" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=7" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -40,7 +40,7 @@
           <a href="#all-places">Destinations</a>
           <a href="#tours">Tour packages</a>
         </nav>
-        <button class="plan-button" data-plan>Plan a trip <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
+        <button class="plan-button" data-plan><span class="quote-long">Get my free quote</span><span class="quote-short">Free quote</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
       </header>
       <div class="intro-title scene-copy" id="introCopy">
         <div class="eyebrow"><span></span> The island collection <span></span></div>
@@ -92,10 +92,10 @@
     <div class="catalogue-inner notes-inner">
       <div><div class="label">Good to know</div><h2 id="notesTitle">Before you travel.</h2><p>ODL Travels believes in thoughtful pacing, curious stops, and time to experience the island.</p></div>
       <div class="faq-list">
-        <details><summary>Can I change one of the sample packages?</summary><p>Yes. Open a package and customize its stops and trip length in the planner.</p></details>
+        <details><summary>Can I change one of the sample packages?</summary><p>Yes. Open a package and customize its stops in the quote form.</p></details>
         <details><summary>How much time should I allow?</summary><p>A week works well for a focused route. Ten days or more leaves room for highlands, heritage, and coastal time at an easier pace.</p></details>
-        <details><summary>Can the trip work for families or a small group?</summary><p>Routes can be adjusted for different ages, interests, and energy levels. Add your preferences to your trip brief.</p></details>
-        <details><summary>How do I share my plans?</summary><p>Create and download a trip brief from the planner, then share it with your travel organizer.</p></details>
+        <details><summary>Can the trip work for families or a small group?</summary><p>Routes can be adjusted for different ages, interests, and energy levels. Include the number of children and your room preferences in the quote form.</p></details>
+        <details><summary>How do I share my plans?</summary><p>Complete the quote form, then send your request to ODL Travels through WhatsApp.</p></details>
       </div>
     </div>
   </section>
@@ -103,9 +103,8 @@
     <div class="end-inner">
       <div class="eyebrow"><span></span> ODL Travels</div>
       <h2>Your island journey<br><em>starts here.</em></h2>
-      <p>Bring the places you love together in a personal Sri Lanka trip brief.</p>
-      <button class="end-button" data-plan>Build your trip <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
-      <a class="contact-link" href="https://wa.me/94762790528" target="_blank" rel="noopener noreferrer">Contact ODL on WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
+      <p>Share your travel dates and preferences for a personal Sri Lanka trip quote.</p>
+      <button class="end-button" data-plan>Get my free quote <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></button>
     </div>
     <div class="end-photo"><img src="photos/galle.jpg" alt="Aerial view of Galle Fort by the coast" loading="lazy"><span>Galle Fort · Southern Coast</span></div>
   </section>
@@ -113,8 +112,15 @@
 <footer>
   <span>© ODL Travels · Sri Lanka</span>
   <details><summary>Photography credits</summary><ul id="credits"></ul></details>
-  <a href="#intro">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
 </footer>
+<div class="floating-actions" aria-label="Quick actions">
+  <button class="floating-button back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg>
+  </button>
+  <a class="floating-button whatsapp-button" href="https://wa.me/94762790528" target="_blank" rel="noopener noreferrer" aria-label="Contact ODL Travels on WhatsApp (opens in a new tab)">
+    <img src="photos/whatsapp-logo.svg" alt="" width="26" height="26">
+  </a>
+</div>
 <dialog id="detail" aria-labelledby="detailTitle">
   <button class="close" data-close aria-label="Close destination details">×</button>
   <img id="detailImage" alt="">
@@ -123,36 +129,89 @@
     <h2 id="detailTitle"></h2>
     <p id="detailDescription"></p>
     <button class="end-button" id="addPlace">Add to my trip</button>
-    <button class="text-button" data-plan>Open trip planner <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+    <button class="text-button" data-plan>Get my free quote <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
   </div>
 </dialog>
 <dialog id="planner" aria-labelledby="plannerTitle">
-  <button class="close" data-close aria-label="Close trip planner">×</button>
+  <button class="close" data-close aria-label="Close quote form">×</button>
   <div class="dialog-content">
     <div class="label">ODL Travels · Trip planner</div>
-    <h2 id="plannerTitle">Your island trip.</h2>
-    <p>Choose your stops and save a brief for your journey.</p>
+    <h2 id="plannerTitle">Build your trip</h2>
+    <p>Tell us about your ideal Sri Lanka journey.</p>
     <form id="tripForm">
-      <div class="fields">
-        <label>Start date <input type="date" id="date"></label>
-        <label>Travelers <input type="number" id="travelers" min="1" max="99" value="2" required></label>
-        <label>Days <input type="number" id="days" min="1" max="365" value="7" required></label>
-      </div>
-      <fieldset><legend>Destinations</legend><div class="check-list" id="checks"></div></fieldset>
-      <p id="startingRoute" class="starting-route" hidden></p>
-      <div class="fields extra-fields">
-        <label>Accommodation
-          <select id="stay"><option>Flexible</option><option>Guesthouses</option><option>Boutique stays</option><option>Resorts</option></select>
-        </label>
-      </div>
-      <label>Trip notes <textarea id="tripNotes" rows="3" placeholder="Pace, interests or special requests"></textarea></label>
-      <button class="end-button" type="submit">Create trip brief <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+      <section class="quote-section" aria-labelledby="datesHeading">
+        <h3 id="datesHeading"><span>01</span> Travel dates</h3>
+        <div class="quote-fields">
+          <label>Date of Arrival <span aria-hidden="true">*</span><input type="date" id="arrival" required></label>
+          <label>Date of Departure <span aria-hidden="true">*</span><input type="date" id="departure" required></label>
+        </div>
+      </section>
+      <section class="quote-section" aria-labelledby="guestsHeading">
+        <h3 id="guestsHeading"><span>02</span> Number of guests</h3>
+        <div class="quote-fields">
+          <label>Number of Guests <span aria-hidden="true">*</span><input type="number" id="travelers" min="1" max="99" value="2" required></label>
+          <label>Children in the group <input type="number" id="children" min="0" max="99" value="0"></label>
+        </div>
+        <p class="field-hint">Include children in the total number of guests.</p>
+      </section>
+      <section class="quote-section" aria-labelledby="roomsHeading">
+        <h3 id="roomsHeading"><span>03</span> Room requirements</h3>
+        <div class="quote-fields">
+          <label>Number of Rooms <input type="number" id="rooms" min="1" max="99" value="1"></label>
+          <label>Room Arrangement
+            <select id="arrangement"><option>Flexible</option><option>Single</option><option>Double</option><option>Twin</option><option>Family</option><option>Multiple room types</option></select>
+          </label>
+        </div>
+        <label class="full-field">Room notes <textarea id="roomNotes" rows="2" placeholder="Bed preferences or special room requests"></textarea></label>
+      </section>
+      <section class="quote-section" aria-labelledby="stayHeading">
+        <h3 id="stayHeading"><span>04</span> Accommodation preferences</h3>
+        <div class="stay-options" role="radiogroup" aria-labelledby="stayHeading">
+          <label><input type="radio" name="stay" value="Flexible" checked><span><strong>Flexible</strong><small>Help me choose</small></span></label>
+          <label><input type="radio" name="stay" value="Guesthouses"><span><strong>Guesthouses</strong><small>Local &amp; relaxed</small></span></label>
+          <label><input type="radio" name="stay" value="Boutique stays"><span><strong>Boutique stays</strong><small>Character &amp; comfort</small></span></label>
+          <label><input type="radio" name="stay" value="Resorts"><span><strong>Resorts</strong><small>More amenities</small></span></label>
+        </div>
+      </section>
+      <section class="quote-section" aria-labelledby="interestsHeading">
+        <h3 id="interestsHeading"><span>05</span> Interests</h3>
+        <p class="field-hint">Choose any that sound like you.</p>
+        <div class="interest-options">
+          <label><input type="checkbox" name="interests" value="Culture &amp; heritage">Culture &amp; heritage</label>
+          <label><input type="checkbox" name="interests" value="Wildlife">Wildlife</label>
+          <label><input type="checkbox" name="interests" value="Hill country">Hill country</label>
+          <label><input type="checkbox" name="interests" value="Beaches">Beaches</label>
+          <label><input type="checkbox" name="interests" value="Food &amp; local life">Food &amp; local life</label>
+          <label><input type="checkbox" name="interests" value="Adventure">Adventure</label>
+          <label><input type="checkbox" name="interests" value="Scenic railways">Scenic railways</label>
+          <label><input type="checkbox" name="interests" value="Slow travel">Slow travel</label>
+        </div>
+        <details class="quote-destinations" id="destinationChoices">
+          <summary>Preferred destinations <span id="selectedCount"></span></summary>
+          <div class="check-list" id="checks"></div>
+        </details>
+        <p id="startingRoute" class="starting-route" hidden></p>
+      </section>
+      <section class="quote-section" aria-labelledby="personalHeading">
+        <h3 id="personalHeading"><span>06</span> Personal information</h3>
+        <div class="quote-fields">
+          <label>Full Name <span aria-hidden="true">*</span><input id="fullName" autocomplete="name" required></label>
+          <label>Email Address <span aria-hidden="true">*</span><input id="email" type="email" autocomplete="email" required></label>
+          <label>Phone / WhatsApp<input id="phone" type="tel" autocomplete="tel"></label>
+          <label>Country of Residence<input id="country" autocomplete="country-name"></label>
+        </div>
+        <label class="full-field">Anything else we should know?<textarea id="tripNotes" rows="3"></textarea></label>
+      </section>
+      <button class="end-button quote-submit" type="submit">Request my free quote <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+      <p class="field-hint">No payment required. Your request is saved in this browser tab for review. Send it to ODL Travels via WhatsApp for follow-up.</p>
     </form>
     <div id="briefArea" hidden>
+      <h3 tabindex="-1">Send your quote request</h3>
+      <p>Your request is ready. Open WhatsApp to review and send it to ODL Travels.</p>
       <pre id="brief"></pre>
-      <button class="end-button" id="download">Download brief <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></button>
-      <a class="contact-link" id="shareWhatsApp" target="_blank" rel="noopener noreferrer">Open brief in WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
-      <p class="share-note">Review your message in WhatsApp before sending it to ODL Travels.</p>
+      <a class="end-button" id="shareWhatsApp" target="_blank" rel="noopener noreferrer">Send via WhatsApp <svg class="icon" aria-hidden="true"><use href="#icon-up-right"/></svg></a>
+      <button class="text-button" id="editRequest">Edit request</button>
+      <button class="text-button" id="download">Download a copy</button>
     </div>
   </div>
 </dialog>
